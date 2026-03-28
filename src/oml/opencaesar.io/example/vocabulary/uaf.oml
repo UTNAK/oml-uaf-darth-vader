@@ -1,0 +1,24 @@
+@dc:title "Example Vocabulary"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+vocabulary <http://opencaesar.io/example/vocabulary/uaf#> as uaf {
+	
+	extends <http://purl.org/dc/elements/1.1/> as dc
+	extends <http://imce.jpl.nasa.gov/foundation/base#> as base
+
+	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+
+	// Mappings to UAF Ontology
+	@rdfs:label "EnterpriseGoal"
+	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means."
+	concept EnterpriseGoal < base:IdentifiedElement
+
+	@rdfs:label "EnterpriseObjective"
+	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals"
+	concept EnterpriseObjective < base:IdentifiedElement, EnterpriseGoal
+
+	@rdfs:label "EnterprisePhase"
+	@dc:description "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+	concept EnterprisePhase < base:IdentifiedElement
+
+}

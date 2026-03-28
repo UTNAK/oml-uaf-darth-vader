@@ -1,0 +1,68 @@
+@dc:title "Example Vocabulary"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+vocabulary <http://opencaesar.io/example/vocabulary/strategic#> as strategic {
+	
+	extends <http://purl.org/dc/elements/1.1/> as dc
+	extends <http://imce.jpl.nasa.gov/foundation/base#> as base
+
+	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+
+	extends <http://opencaesar.io/example/vocabulary/uaf#> as uaf
+
+	@rdfs:label "Goal"
+	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means."
+	concept Goal < base:IdentifiedElement, uaf:EnterpriseGoal
+
+	@rdfs:label "Objective"
+	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals"
+	concept Objective < base:IdentifiedElement, uaf:EnterpriseObjective
+
+	relation entity Achieves[
+		from Objective
+		to Goal
+		forward achieves
+		reverse isAchievedBy
+	]
+
+	@rdfs:label "Concern"
+	@dc:description "A matter of relevance or importance to a stakeholder regarding an entity of interest."
+	concept Concern < base:IdentifiedElement
+
+	@rdfs:label "Stakeholder"
+	@dc:description "A Stakeholder is an individual organizational resource, or a type of organizational resource 
+	(both internal and external to the enterprise) who has an interest in, or is affected by, outcomes or 
+	intermediate effects generated or influenced by the enterprise."
+	concept Stakeholder < base:IdentifiedElement
+
+	@rdfs:label "HasConcern"
+	@dc:description "A Stakeholder has zero or more Concerns"
+	relation entity HasConcern[
+		from Stakeholder
+		to Concern
+		forward hasConcern
+		reverse isOwnedConcernBy
+	]
+
+	@rdfs:label "Addresses"
+	@dc:description "A Goal addresses zero or more Concerns"
+	relation entity Addresses[
+		from Goal
+		to Concern
+		forward addresses
+		reverse isAddressedBy
+	]
+
+	@rdfs:label "Driver"
+	@dc:description "Thing that forces to work or act; that which urges you forward."
+	concept Driver //< base:IdentifiedElement
+
+	@rdfs:label "Motivates"
+	@dc:description "A Goal is motivated by zero or more Driver"
+	relation entity Motivates[
+		from Driver
+		to Goal
+		forward motivates
+		reverse isMotivatedBy
+	]
+}

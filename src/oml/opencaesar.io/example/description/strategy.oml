@@ -1,0 +1,141 @@
+@dc:title "Example Description"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+description <http://opencaesar.io/example/description/strategy#> as strategy {
+	
+	uses <http://purl.org/dc/elements/1.1/> as dc
+
+	uses <http://opencaesar.io/example/vocabulary/strategic#> as strategic
+
+	uses <http://imce.jpl.nasa.gov/foundation/base#> as base
+
+	instance deliver-luke-skywalker : strategic:Goal[
+		base:hasIdentifier "1"
+		base:hasCanonicalName "Deliver Luke Skywalker"
+		base:hasDescription "No one shall harm Luke Skywalker and he shall be taken alive and delivered to Dath Vader"
+		strategic:isMotivatedBy jedi-power-threatening-the-dark-side
+	]
+
+	instance identify-rebel-base-location : strategic:Goal[
+		base:hasIdentifier "2"
+		base:hasCanonicalName "Identify Rebel Base Location"
+		base:hasDescription ""
+		strategic:isMotivatedBy rebels-increasing-in-strength-and-power
+	]
+
+	instance identify-rebel-defensive-capabilities : strategic:Goal[
+		base:hasIdentifier "3"
+		base:hasCanonicalName "Identify Rebel Defensive Capabilities"
+		base:hasDescription ""
+		strategic:isMotivatedBy rebels-cause-loss-of-star-systems
+	]
+
+	instance destroy-rebel-defenses : strategic:Goal[
+		base:hasIdentifier "4"
+		base:hasCanonicalName "Destroy Rebel Defenses"
+		base:hasDescription "All Rebel defenses shall be destroyed in order to allow for the successful capture of Rebel base, equipment, and personnel"
+		strategic:isMotivatedBy rebels-increasing-in-strength-and-power
+		strategic:isMotivatedBy rebels-prevent-achievement-of-empire-goals
+	]
+
+	instance prevent-rebel-escape : strategic:Goal[
+		base:hasIdentifier "5"
+		base:hasCanonicalName "Prevent Rebel Escape"
+		base:hasDescription "All Rebel personnel shall either be captured or killed"
+		strategic:isMotivatedBy rebels-prevent-achievement-of-empire-goals
+		strategic:isMotivatedBy sympathy-for-the-rebel-cause
+	]
+
+
+	instance locate-luke-skywalker : strategic:Objective[
+		base:hasIdentifier "5.1"
+		strategic:achieves deliver-luke-skywalker
+	]
+
+
+	instance loss-of-position-life : strategic:Concern[
+		base:hasIdentifier "1"
+		base:hasCanonicalName "Loss of Position/Life"
+		strategic:isAddressedBy identify-rebel-base-location
+	]
+
+	instance ensure-decisive-victory : strategic:Concern[
+		base:hasIdentifier "2"
+		base:hasCanonicalName "Ensure Decisive Victory"
+		strategic:isAddressedBy identify-rebel-defensive-capabilities
+		strategic:isAddressedBy destroy-rebel-defenses
+	]
+
+	instance prevent-rebel-resurgence : strategic:Concern[
+		base:hasIdentifier "3"
+		base:hasCanonicalName "Prevent Rebel Resurgence"
+		strategic:isAddressedBy prevent-rebel-escape
+	]
+
+	instance controlling-the-galaxy : strategic:Concern[
+		base:hasIdentifier "4"
+		base:hasCanonicalName "Controlling the Galaxy"
+		strategic:isAddressedBy prevent-rebel-escape
+	]
+
+	instance establishing-dark-side-dominance : strategic:Concern[
+		base:hasIdentifier "5"
+		base:hasCanonicalName "Establishing Dark Side Dominance"
+		strategic:isAddressedBy deliver-luke-skywalker
+	]
+
+	instance protecting-luke-skywalker : strategic:Concern[
+		base:hasIdentifier "6"
+		base:hasCanonicalName "Protecting Luke Skywalker"
+		strategic:isAddressedBy deliver-luke-skywalker
+	]
+
+	instance darth-sidius : strategic:Stakeholder[
+		base:hasCanonicalName "Darth Sidius"
+		strategic:hasConcern controlling-the-galaxy
+		strategic:hasConcern establishing-dark-side-dominance
+	]
+	instance darth-vader : strategic:Stakeholder[
+		base:hasCanonicalName "Darth Vader"
+		strategic:hasConcern protecting-luke-skywalker
+		strategic:hasConcern establishing-dark-side-dominance
+	]
+	instance legion-commander : strategic:Stakeholder[
+		base:hasCanonicalName "Legion Commander"
+		strategic:hasConcern loss-of-position-life
+		strategic:hasConcern prevent-rebel-resurgence
+		strategic:hasConcern ensure-decisive-victory
+	]
+
+	instance rebels-increasing-in-strength-and-power : strategic:Driver[
+		base:hasIdentifier "D3"
+		base:hasCanonicalName "Rebels Increasing in Strength and Power"
+		base:hasDescription ""
+		// Resource
+	]
+	instance rebels-cause-loss-of-star-systems : strategic:Driver[
+		base:hasIdentifier "D2"
+		base:hasCanonicalName "Rebels Cause Loss of Star Systems"
+		base:hasDescription "Star systems are slipping through the Empire's fingers"
+		// Strategic
+	]
+	instance rebels-prevent-achievement-of-empire-goals : strategic:Driver[
+		base:hasIdentifier "D1"
+		base:hasCanonicalName "Rebels Prevent Achievement of Empire Goals"
+		base:hasDescription ""
+		// Strategic
+	]	
+	instance sympathy-for-the-rebel-cause : strategic:Driver[
+		base:hasIdentifier "D4"
+		base:hasCanonicalName "Sympathy for the Rebel Cause"
+		base:hasDescription ""
+		// Personnel
+	]
+	instance jedi-power-threatening-the-dark-side : strategic:Driver[
+		base:hasIdentifier "D5"
+		base:hasCanonicalName "Jedi Power Threatening the Dark Side"
+		base:hasDescription ""
+		// Strategic
+	]
+
+}

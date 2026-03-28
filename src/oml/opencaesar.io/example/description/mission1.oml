@@ -1,0 +1,44 @@
+@dc:title "Example Description"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+description <http://opencaesar.io/example/description/mission1#> as mission1 {
+	
+	uses <http://purl.org/dc/elements/1.1/> as dc
+	uses <http://opencaesar.io/example/vocabulary/mission#> as mission
+	uses <http://opencaesar.io/example/vocabulary/strategictaxonomy#> as strategictaxonomy
+	uses <http://imce.jpl.nasa.gov/foundation/base#> as base
+
+	instance planetary-invasion-mission : strategictaxonomy:InvasionMission[
+		mission:hasMissionTypes "Major Operations"
+		// base:aggregates landing-mission
+		// base:aggregates scout-mission
+		// base:aggregates attack-mission
+	]
+
+	instance landing-mission : strategictaxonomy:InvasionMission[
+		mission:hasMissionTypes "Battles"
+	]
+	
+	instance scout-mission : strategictaxonomy:InvasionMission[
+		mission:hasMissionTypes "Small Unit and Crew Actions"
+	]
+
+	instance attack-mission : strategictaxonomy:InvasionMission[
+		mission:hasMissionTypes "Battles"
+	]
+
+	// // Example concept instance
+	// instance c1 : vocabulary1:C
+	// instance c2 : vocabulary1:C
+	
+	// // Example relation instance
+	// relation instance r1 : vocabulary1:R [
+	// 	from c1
+	// 	to c2
+	// ]
+
+
+
+	
+
+}

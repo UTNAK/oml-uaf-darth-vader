@@ -1,0 +1,43 @@
+@dc:title "Example Vocabulary"
+@dc:creator "Example Company"
+@dc:rights "Copyright 2019, by Example Company"
+vocabulary <http://opencaesar.io/example/vocabulary/strategictaxonomy#> as strategictaxonomy {
+	
+	extends <http://purl.org/dc/elements/1.1/> as dc
+	extends <http://imce.jpl.nasa.gov/foundation/base#> as base
+
+	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
+
+	extends <http://opencaesar.io/example/vocabulary/uaf#> as uaf
+
+	extends <http://opencaesar.io/example/vocabulary/mission#> as mission
+
+	@rdfs:label "InvasionMission"
+	@dc:description "A InvasionMission is a Mission."
+	concept InvasionMission < mission:Mission[
+		restricts hasMissionPhase to exactly 1 ExecutionPhase
+		restricts hasMissionPhase to exactly 1 PlanningPhase
+	]
+
+	relation entity HasMissionPhase[
+		from InvasionMission
+		to EmpireMssionPhase
+		forward hasMissionPhase
+	]
+
+	@rdfs:label "EmpireMssionPhase"
+	@dc:description "A EmpireMssionPhase is a Mission."
+	concept EmpireMssionPhase < mission:Mission
+
+	@rdfs:label "ExecutionPhase"
+	@dc:description "A ExecutionPhase is a Mission."
+	concept ExecutionPhase < EmpireMssionPhase
+
+	@rdfs:label "PlanningPhase"
+	@dc:description "A PlanningPhase is a Mission."
+	concept PlanningPhase < EmpireMssionPhase
+
+
+
+
+}
