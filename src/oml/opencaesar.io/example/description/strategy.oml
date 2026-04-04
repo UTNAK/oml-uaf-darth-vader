@@ -147,10 +147,18 @@ description <http://opencaesar.io/example/description/strategy#> as strategy {
 	instance base-vulnerability : strategic:Opportunity[
 		base:hasIdentifier "O1"
 		base:hasCanonicalName "Base Vulnerability"
+		strategic:enables prevent-rebel-escape // 人間が意図的につけたゴールとの関係
+		strategic:enables destroy-rebel-defenses
+		strategic:opportunityIsMotivatedBy destroy-rebel-forces
 	]
+
 	instance win-over-rebel-sympathizers : strategic:Opportunity[
 		base:hasIdentifier "O2"
 		base:hasCanonicalName "Win Over Rebel Sympathizers"
+	]
+
+	instance destroy-rebel-forces : strategic:Challenge[
+		strategic:challengeMotivatesGoal prevent-rebel-escape
 	]
 
 

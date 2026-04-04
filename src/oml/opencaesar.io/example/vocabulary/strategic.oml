@@ -83,5 +83,35 @@ vocabulary <http://opencaesar.io/example/vocabulary/strategic#> as strategic {
 		reverse impacts
 	]
 
+	@rdfs:label "Enables"
+	@dc:description "An Opportunity enables zero or more Goal"
+	relation entity Enables[
+		from Opportunity
+		to Goal
+		forward enables
+		reverse isEnabledBy
+	]
+
+	@rdfs:label "Challenge"
+	@dc:description "A demanding or stimulating situation; a call to engage in a contest or fight."
+	concept Challenge < base:IdentifiedElement
+
+	@rdfs:label "OpportunityIsMotivatedBy"
+	@dc:description "A Goal is motivated by zero or more Driver"
+	relation entity OpportunityIsMotivatedBy[
+		from Opportunity
+		to Challenge
+		forward opportunityIsMotivatedBy
+		reverse motivatesOpportunity
+	]
+
+	@rdfs:label "GoalIsMotivatedByChallenge"
+	@dc:description "A Goal is motivated by zero or more Challenges"
+	relation entity GoalIsMotivatedByChallenge[
+		from Goal
+		to Challenge
+		forward goalIsMotivatedByChallenge
+		reverse challengeMotivatesGoal
+	]
 
 }
