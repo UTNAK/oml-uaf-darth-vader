@@ -55,7 +55,7 @@ vocabulary <http://opencaesar.io/example/vocabulary/strategic#> as strategic {
 
 	@rdfs:label "Driver"
 	@dc:description "Thing that forces to work or act; that which urges you forward."
-	concept Driver //< base:IdentifiedElement
+	concept Driver < base:IdentifiedElement
 
 	@rdfs:label "Motivates"
 	@dc:description "A Goal is motivated by zero or more Driver"
@@ -65,4 +65,23 @@ vocabulary <http://opencaesar.io/example/vocabulary/strategic#> as strategic {
 		forward motivates
 		reverse isMotivatedBy
 	]
+
+	@rdfs:label "Opportunity"
+	@dc:description "A possibility due to a favorable combination of circumstances."
+	concept Opportunity < base:IdentifiedElement
+
+	@rdfs:label "Capability"
+	@dc:description "Ability to achieve a desired effect under defined conditions and environments."
+	concept Capability < base:IdentifiedElement
+
+	@rdfs:label "IsImpactedBy"
+	@dc:description "A Capability is impacted by zero or more Opportunity"
+	relation entity IsImpactedBy[
+		from Capability
+		to Opportunity
+		forward isImpactedBy
+		reverse impacts
+	]
+
+
 }

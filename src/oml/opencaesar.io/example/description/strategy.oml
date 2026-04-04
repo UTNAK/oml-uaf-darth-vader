@@ -138,4 +138,21 @@ description <http://opencaesar.io/example/description/strategy#> as strategy {
 		// Strategic
 	]
 
+	instance planetary-attack : strategic:Capability[
+		base:hasCanonicalName "Planetary Attack"
+		strategic:isImpactedBy base-vulnerability
+		strategic:isImpactedBy win-over-rebel-sympathizers
+	]
+
+	instance base-vulnerability : strategic:Opportunity[
+		base:hasIdentifier "O1"
+		base:hasCanonicalName "Base Vulnerability"
+	]
+	instance win-over-rebel-sympathizers : strategic:Opportunity[
+		base:hasIdentifier "O2"
+		base:hasCanonicalName "Win Over Rebel Sympathizers"
+	]
+
+
+
 }
