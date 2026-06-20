@@ -84,7 +84,7 @@ enterprise to overcome in achieving its goals."
 	@rdfs:label "Opportunity"
 	@dc:description "An existing or potential favorable circumstance or combination of circumstances which can be advantageous for
 addressing enterprise Challenges."
-	concept Opportunity < MotivationalElement, AffectableElement
+	concept Opportunity < MotivationalElement, AffectableElement, ImpactingElement
 
 
 	@rdfs:label "ResourceArchitecture"
@@ -95,6 +95,13 @@ addressing enterprise Challenges."
 	@dc:description "A type used to denote a model of the Architecture, described from the Operational perspective."
 	concept OperationalArchitecture < Architecture 
 
+
+	@rdfs:label "Capability"
+	@dc:description "An enterprise's ability to Achieve a desired effect realized through a combination of ways and means (e.g.
+CapabilityConfigurations) along with specified measures."
+	concept Capability < PhaseableElement, PropertySet, AffectableElement, ImpactedElement[
+		restricts all impactedBy to Opportunity
+	]
 
 
 
