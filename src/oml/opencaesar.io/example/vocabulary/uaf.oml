@@ -8,10 +8,104 @@ vocabulary <http://opencaesar.io/example/vocabulary/uaf#> as uaf {
 
 	extends <http://www.w3.org/2000/01/rdf-schema#> as rdfs
 
+
+
+
+	@rdfs:label "Architecture"
+	@dc:description "Abstract super type for all of the UAF elements. It provides a way for all of the UAF elements to have a common set
+of properties."
+	aspect UAFElement < base:IdentifiedElement
+
+	@rdfs:label "PropertySet"
+	@dc:description "An abstract type grouping architectural elements that can own Measurements."	
+	aspect PropertySet < UAFElement
+
+
+	@rdfs:label "PhaseableElement"
+	@dc:description "An abstract element that indicates the types of elements that can be assigned to a specific ActualStrategicPhase."	
+	aspect PhaseableElement < UAFElement
+
+	@rdfs:label "AffectableElement"
+	@dc:description "An abstract grouping of elements that can be affected by Risk."	
+	aspect AffectableElement < UAFElement
+
+
+	@rdfs:label "MeasurableElement"
+	@dc:description "Abstract type, grouping elements that can be measured by applying MeasurementSets to them."
+	aspect MeasurableElement < UAFElement
+
+	aspect ImpactedElement
+	aspect ImpactingElement
+
+	@rdfs:label "ImpactedBy"
+	@dc:description "Abstract type, grouping elements that can be measured by applying MeasurementSets to them."
+	relation entity ImpactedBy [
+		from ImpactedElement
+		to ImpactingElement
+		forward impactedBy
+		reverse impacts		
+	] < MeasurableElement
+
+	@rdfs:label "Enables"
+	@dc:description "A tuple used to denote that an Opportunity provides the means for achieving an EnterpriseGoal or Objective."
+	relation entity Enables [
+		from Opportunity
+		to EnterpriseGoal
+		forward enables
+		reverse isEnabledBy		
+	] < MeasurableElement
+
+	@rdfs:label "ActualOutcome"
+	@dc:description "An individual that describes something that happens or is produced as the final consequence or product and is
+related to one of the goals for the business or enterprise. Outcome is a special kind of effect, one that is usually at the
+end of a chain of effects, i.e. an `end effect`."
+	concept ActualOutcome < ImpactingElement
+
+	// concept
+	@rdfs:label "MotivationalElement"
+	@dc:description "An abstract kind of element in the model that provides the reason or reasons one has for acting or behaving in a
+particular way."
+	concept MotivationalElement < PropertySet, PhaseableElement
+
+
+	// Abstract Concept
+	@rdfs:label "Architecture"
+	@dc:description "An abstract type that represents a generic architecture. Subtypes are OperationalArchitecture, Service Architecture,
+and ResourceArchitecture."
+	concept Architecture < UAFElement, ImpactedElement[
+		restricts all impactedBy to Challenge
+	]
+
+	@rdfs:label "Challenge"
+	@dc:description "An existing or potential difficulty, circumstance, or obstacle which will require effort and determination from an
+enterprise to overcome in achieving its goals."
+	concept Challenge < ImpactingElement
+
+	@rdfs:label "Opportunity"
+	@dc:description "An existing or potential favorable circumstance or combination of circumstances which can be advantageous for
+addressing enterprise Challenges."
+	concept Opportunity < MotivationalElement, AffectableElement
+
+
+	@rdfs:label "ResourceArchitecture"
+	@dc:description "A type used to denote a model of the Architecture, described from the ResourcePerformer perspective."
+	concept ResourceArchitecture < Architecture 
+
+	@rdfs:label "OperationalArchitecture"
+	@dc:description "A type used to denote a model of the Architecture, described from the Operational perspective."
+	concept OperationalArchitecture < Architecture 
+
+
+
+
 	// Mappings to UAF Ontology
 	@rdfs:label "EnterpriseGoal"
-	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means."
-	concept EnterpriseGoal < base:IdentifiedElement
+	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means.
+An EnterpriseGoal amplifies an EnterpriseVision that is, it indicates what must be satisfied on a continuing basis to
+effectively attain the EnterpriseVision. BMM: OMG dtc-13-08-24."
+	concept EnterpriseGoal < AffectableElement, PhaseableElement, PropertySet, ImpactedElement[
+		restricts all impactedBy to ActualOutcome
+	]
 
 	@rdfs:label "EnterpriseObjective"
 	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals"
