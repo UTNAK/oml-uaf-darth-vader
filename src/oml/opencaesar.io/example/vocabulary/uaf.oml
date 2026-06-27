@@ -110,13 +110,30 @@ CapabilityConfigurations) along with specified measures."
 	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means.
 An EnterpriseGoal amplifies an EnterpriseVision that is, it indicates what must be satisfied on a continuing basis to
 effectively attain the EnterpriseVision. BMM: OMG dtc-13-08-24."
-	concept EnterpriseGoal < AffectableElement, PhaseableElement, PropertySet, ImpactedElement[
+	concept EnterpriseGoal < AffectableElement, PhaseableElement, PropertySet, ImpactedElement, MotivatedElement[
 		restricts all impactedBy to ActualOutcome
+		restricts all motivatedBy to Driver
 	]
 
 	@rdfs:label "EnterpriseObjective"
-	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals"
+	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals."
 	concept EnterpriseObjective < base:IdentifiedElement, EnterpriseGoal
+
+	@rdfs:label "Driver"
+	@dc:description "A factor which will have a significant impact on the activities and goals of an enterprise."
+	concept Driver < MotivationalElement, MotivatingElement
+
+	aspect MotivatedElement
+	aspect MotivatingElement
+
+	@rdfs:label "MotivatedBy"
+	@dc:description "Abstract type, grouping elements that can be measured by applying MeasurementSets to them."
+	relation entity MotivatedBy [
+		from MotivatedElement
+		to MotivatingElement
+		forward motivatedBy
+		reverse motivates	
+	] < MeasurableElement
 
 	@rdfs:label "EnterprisePhase"
 	@dc:description "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
