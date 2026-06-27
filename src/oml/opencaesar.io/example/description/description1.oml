@@ -38,10 +38,10 @@ description <http://opencaesar.io/example/description/description1#> as descript
 		// uaf:motivatedBy opportunity1
 	]
 
-	// instance wp : project:WorkPackage[
-	// 	project:supplies cn
-	// ]
-	// instance cn : project:Concern
+	instance wp : project:WorkPackage[
+		project:supplies cn
+	]
+	instance cn : project:Concern
 
 
 
