@@ -79,12 +79,17 @@ and ResourceArchitecture."
 	@rdfs:label "Challenge"
 	@dc:description "An existing or potential difficulty, circumstance, or obstacle which will require effort and determination from an
 enterprise to overcome in achieving its goals."
-	concept Challenge < ImpactingElement
+	concept Challenge < ImpactingElement, PresentedElement, MotivatingElement[
+		restricts all presentedBy to Driver
+		restricts all motivates to Opportunity
+	]
 
 	@rdfs:label "Opportunity"
 	@dc:description "An existing or potential favorable circumstance or combination of circumstances which can be advantageous for
 addressing enterprise Challenges."
-	concept Opportunity < MotivationalElement, AffectableElement, ImpactingElement
+	concept Opportunity < MotivationalElement, AffectableElement, ImpactingElement, MotivatedElement[
+		restricts all motivatedBy to Challenge
+	]
 
 
 	@rdfs:label "ResourceArchitecture"
@@ -121,13 +126,15 @@ effectively attain the EnterpriseVision. BMM: OMG dtc-13-08-24."
 
 	@rdfs:label "Driver"
 	@dc:description "A factor which will have a significant impact on the activities and goals of an enterprise."
-	concept Driver < MotivationalElement, MotivatingElement
+	concept Driver < MotivationalElement, MotivatingElement, PresentingElement[
+		restricts all presents to Challenge
+	]
 
 	aspect MotivatedElement
 	aspect MotivatingElement
 
 	@rdfs:label "MotivatedBy"
-	@dc:description "Abstract type, grouping elements that can be measured by applying MeasurementSets to them."
+	@dc:description "A tuple denoting the reason or reasons one has for acting or behaving in a particular way."
 	relation entity MotivatedBy [
 		from MotivatedElement
 		to MotivatingElement
@@ -135,11 +142,23 @@ effectively attain the EnterpriseVision. BMM: OMG dtc-13-08-24."
 		reverse motivates		
 	] < MeasurableElement
 
+	aspect PresentedElement
+	aspect PresentingElement
 
+	@rdfs:label "PresentedBy"
+	@dc:description "A tuple denoting that a Challenge must be overcome for addressing a Driver."
+	relation entity PresentedBy [
+		from PresentedElement
+		to PresentingElement
+		forward presentedBy
+		reverse presents		
+	] < MeasurableElement
 
 
 	@rdfs:label "EnterprisePhase"
 	@dc:description "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 	concept EnterprisePhase < base:IdentifiedElement
+
+	
 
 }
