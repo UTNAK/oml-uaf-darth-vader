@@ -19,8 +19,19 @@ description <http://opencaesar.io/example/description/description1#> as descript
 		uaf:impacts g2
 	]
 
+	instance challange1 : uaf:Challenge[
+		uaf:presents driver1
+	]
+	instance driver1 : uaf:Driver[
+		uaf:presentedBy g2
+	]
 
-
+	instance opportunity1 : uaf:Opportunity[
+		uaf:motivatedBy challange1
+	]
+	instance challange2 : uaf:Challenge[
+		uaf:motivates opportunity1
+	]
 
 	// // Example concept instance
 	// instance c1 : vocabulary1:C
