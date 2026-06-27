@@ -11,7 +11,7 @@ vocabulary <http://opencaesar.io/example/vocabulary/uaf#> as uaf {
 
 
 
-	@rdfs:label "Architecture"
+	@rdfs:label "UAFElement"
 	@dc:description "Abstract super type for all of the UAF elements. It provides a way for all of the UAF elements to have a common set
 of properties."
 	aspect UAFElement < base:IdentifiedElement
