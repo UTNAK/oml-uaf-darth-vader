@@ -79,12 +79,19 @@ and ResourceArchitecture."
 	@rdfs:label "Challenge"
 	@dc:description "An existing or potential difficulty, circumstance, or obstacle which will require effort and determination from an
 enterprise to overcome in achieving its goals."
-	concept Challenge < ImpactingElement
+	concept Challenge < ImpactingElement, PresentedElement, MotivatingElement[
+		restricts all presentedBy to Driver
+		restricts all motivates to Opportunity
+		restricts all impacts to OperationalActivity
+		restricts all impacts to ActualStrategicPhase
+	]
 
 	@rdfs:label "Opportunity"
 	@dc:description "An existing or potential favorable circumstance or combination of circumstances which can be advantageous for
 addressing enterprise Challenges."
-	concept Opportunity < MotivationalElement, AffectableElement, ImpactingElement
+	concept Opportunity < MotivationalElement, AffectableElement, ImpactingElement, MotivatedElement[
+		restricts all motivatedBy to Challenge
+	]
 
 
 	@rdfs:label "ResourceArchitecture"
@@ -110,16 +117,66 @@ CapabilityConfigurations) along with specified measures."
 	@dc:description "A statement about a state or condition of the enterprise to be brought about or sustained through appropriate Means.
 An EnterpriseGoal amplifies an EnterpriseVision that is, it indicates what must be satisfied on a continuing basis to
 effectively attain the EnterpriseVision. BMM: OMG dtc-13-08-24."
-	concept EnterpriseGoal < AffectableElement, PhaseableElement, PropertySet, ImpactedElement[
+	concept EnterpriseGoal < AffectableElement, PhaseableElement, PropertySet, ImpactedElement, MotivatedElement[
 		restricts all impactedBy to ActualOutcome
+		restricts all motivatedBy to Driver
 	]
 
 	@rdfs:label "EnterpriseObjective"
-	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals"
+	@dc:description "A statement of an attainable, time-targeted, and measurable target that the enterprise seeks to meet in order to achieve its Goals."
 	concept EnterpriseObjective < base:IdentifiedElement, EnterpriseGoal
+
+	@rdfs:label "Driver"
+	@dc:description "A factor which will have a significant impact on the activities and goals of an enterprise."
+	concept Driver < MotivationalElement, MotivatingElement, PresentingElement[
+		restricts all presents to Challenge
+	]
+
+	aspect MotivatedElement
+	aspect MotivatingElement
+
+	@rdfs:label "MotivatedBy"
+	@dc:description "A tuple denoting the reason or reasons one has for acting or behaving in a particular way."
+	relation entity MotivatedBy [
+		from MotivatedElement
+		to MotivatingElement
+		forward motivatedBy
+		reverse motivates	
+	] < MeasurableElement
+
+	aspect PresentedElement
+	aspect PresentingElement
+
+	@rdfs:label "PresentedBy"
+	@dc:description "A tuple denoting that a Challenge must be overcome for addressing a Driver. "
+	relation entity PresentedBy [
+		from PresentedElement
+		to PresentingElement
+		forward presentedBy
+		reverse presents	
+	] < MeasurableElement
 
 	@rdfs:label "EnterprisePhase"
 	@dc:description "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 	concept EnterprisePhase < base:IdentifiedElement
+
+	@rdfs:label "OperationalActivity"
+	@dc:description "An Activity that captures a logical process, specified independently of how the process is carried out."
+	concept OperationalActivity < Process, ImpactedElement[
+		restricts all impactedBy to Challenge
+	]
+
+	@rdfs:label "Process"
+	@dc:description "An abstract type that represents a behavior or process (i.e. a Function or OperationalActivity) that can be performed by a Performer. "
+	concept Process < AffectableElement
+
+	@rdfs:label "ActualStrategicPhase"
+	@dc:description "A phase of an actual enterprise, mission, ValueStream or EnduringTask endeavor."
+	concept ActualStrategicPhase < ImpactedElement[
+		restricts all impactedBy to Challenge
+	]
+
+	
+
 
 }
